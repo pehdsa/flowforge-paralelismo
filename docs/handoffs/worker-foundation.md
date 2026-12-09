@@ -13,7 +13,8 @@ Para quem vai construir uma tela e nunca viu o ticket #18. Dois workers constroe
 
 - Só front-end React + TypeScript; sem backend, API, auth, estado global ou servidor.
 - `Pet` existe em um único lugar: `src/models/Pet.ts`. Importe de lá.
-- Dados fictícios ficam em `Pet.ts` (`SAMPLE_PETS`, `SAMPLE_MATCHES`). Precisa de um dado novo? Adicione ao final de `Pet.ts` sem alterar o que já existe.
+- Dados fictícios ficam em `Pet.ts` (`SAMPLE_PETS`, `SAMPLE_MATCHES`). Rótulos em português vêm de `SPECIES_LABEL` e `STATUS_LABEL` (também em `Pet.ts`); nunca invente outros textos para espécie ou status e nunca filtre pelo código em inglês (`"dog"`), e sim pelo rótulo exibido.
+- Durante a fase das telas, `src/models/Pet.ts` e os componentes existentes são **somente leitura**. Faltou um dado? Registre a dúvida no corpo do PR; não edite o arquivo (dois workers editando o mesmo arquivo geram conflito de merge).
 - Toda tela trata carregando, erro e vazio como em CONVENTIONS §4 (`ViewState` = `loading | error | ready`; vazio = `ready` com lista de tamanho 0, mostrado com o `EmptyState` existente, sempre com `title`, `message`, `ctaLabel` e `onCta` próprios da tela).
 - CSS: um arquivo por tela em `src/styles`, classes BEM com bloco próprio da tela, tokens literais da tabela de CONVENTIONS §5.
 - Textos de interface em português do Brasil; código em inglês.
@@ -22,7 +23,7 @@ Para quem vai construir uma tela e nunca viu o ticket #18. Dois workers constroe
 
 1. Não redefinir `Pet`, `PetStatus` ou `PetMatch` em nenhuma tela ou componente.
 2. Não editar componentes existentes, `package.json` nem configuração compartilhada.
-3. Criar só os arquivos da sua tela: um `.tsx` em `src/pages`, um `.css` em `src/styles` e, se realmente necessário, um componente novo próprio. Não mexer nos arquivos do outro worker.
+3. Criar só os arquivos da sua tela: exatamente os arquivos que o ticket da sua tela lista (em geral um `.tsx` em `src/pages` e um `.css` em `src/styles`). Componente novo só se o ticket da tela o listar. Não mexer nos arquivos do outro worker.
 4. Não usar cores, espaçamentos ou raios fora da tabela de tokens.
 5. Não adicionar dependências, roteador, `fetch` ou estado global.
 6. Componentes recebem dados por props; não importam páginas nem `SAMPLE_*`.

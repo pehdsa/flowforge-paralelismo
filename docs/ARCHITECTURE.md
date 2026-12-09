@@ -22,6 +22,7 @@ pages  →  components  →  models
 - Uma página importa componentes, modelos e o seu CSS.
 - Um componente recebe tudo por props. Não importa páginas nem lê dados fictícios.
 - Um modelo não importa nada de `components`, `pages` ou `styles`.
+- Componentes podem importar **tipos** e rótulos (`Pet`, `PetStatus`, `STATUS_LABEL`) de `src/models`, mas nunca `SAMPLE_*`.
 
 ## Dados fictícios
 

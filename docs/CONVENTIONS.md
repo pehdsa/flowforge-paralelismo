@@ -64,7 +64,7 @@ if (state === "error") {
 if (state === "loading") {
   return <div className="pet-detail-screen__state" role="status" aria-live="polite">Carregando…</div>;
 }
-if (pets.length === 0) {
+if (matches.length === 0) {
   return <EmptyState title="Nenhum interessado ainda" message="Volte mais tarde." ctaLabel="Voltar" onCta={onBack} />;
 }
 ```
@@ -75,7 +75,7 @@ Valores literais, sempre estes (não inventar variações). Quando houver `:root
 
 | Token | Valor | Uso |
 |---|---|---|
-| Cor primária | `#4f46e5` (hover `#4338ca`) | botões, foco |
+| Cor primária | `#4f46e5` (hover `#4338ca`) | botões; o anel de foco usa o tom de hover `#4338ca` |
 | Texto | `#1f2937` | títulos e corpo |
 | Texto secundário | `#6b7280` | legendas, meta |
 | Fundo da tela | `#f6f4ef` | fundo de página |
@@ -88,13 +88,15 @@ Valores literais, sempre estes (não inventar variações). Quando houver `:root
 | Fonte | `system-ui, sans-serif` | tudo |
 | Tipografia | título de tela `22px`, título de cartão `1.125rem`, corpo `14px`, meta `13px` | |
 
-Exceções conhecidas no código existente (não copiar): `pet-card.css` usa raio de cartão `16px` e espaçamentos fora da escala (`2px 10px`, `10px`); `mobile-pets-screen.css` usa `#c2410c`, `#1f2933`, `#5f6b76`, `#ffe8c7`, `#e3e0d8`, botões com raio `999px` e padding `20px`; `site-header.css` usa a fonte Inter. Telas novas seguem a tabela, não esses valores.
+Exceções conhecidas no código existente (não copiar): `empty-state.css` desenha o botão do `EmptyState` como pílula (raio `999px`, padding `28px`): é do componente, não copie para botões de tela; `pet-card.css` usa raio de cartão `16px` e espaçamentos fora da escala (`2px 10px`, `10px`); `mobile-pets-screen.css` usa `#c2410c`, `#1f2933`, `#5f6b76`, `#ffe8c7`, `#e3e0d8`, botões com raio `999px` e padding `20px`; `site-header.css` usa a fonte Inter. Telas novas seguem a tabela, não esses valores.
 
 Foco visível obrigatório: `:focus-visible { outline: 3px solid #4338ca; outline-offset: 2px; }`.
 
 ```css
 .pet-detail-screen__cta { padding: 12px; border-radius: 10px; background: #4f46e5; color: #fff; }
 ```
+
+Textos de espécie e status vêm de `SPECIES_LABEL` e `STATUS_LABEL` em `src/models/Pet.ts`; busca e filtro usam esses rótulos, nunca os códigos em inglês.
 
 ## 6. Responsivo e acessibilidade
 

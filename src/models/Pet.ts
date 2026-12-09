@@ -5,6 +5,19 @@ export type PetStatus = "available" | "adopted" | "lost";
 
 export type PetSpecies = "dog" | "cat" | "rabbit";
 
+/** Rótulos em português para exibição e busca. Use sempre estes. */
+export const SPECIES_LABEL: Record<PetSpecies, string> = {
+  dog: "Cachorro",
+  cat: "Gato",
+  rabbit: "Coelho",
+};
+
+export const STATUS_LABEL: Record<PetStatus, string> = {
+  available: "Disponível",
+  adopted: "Adotado",
+  lost: "Perdido",
+};
+
 export interface Pet {
   id: string;
   name: string;
@@ -36,7 +49,8 @@ export interface PetMatch {
 
 /** Foto fictícia local (SVG embutido): funciona sem rede. */
 function placeholderPhoto(label: string): string {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="400"><rect width="560" height="400" fill="#fde68a"/><text x="280" y="215" font-family="sans-serif" font-size="48" text-anchor="middle" fill="#1f2937">${label}</text></svg>`;
+  const safe = label.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="400"><rect width="560" height="400" fill="#fde68a"/><text x="280" y="215" font-family="sans-serif" font-size="48" text-anchor="middle" fill="#1f2937">${safe}</text></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
