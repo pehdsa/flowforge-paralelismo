@@ -2,7 +2,7 @@
   max-width: 420px;
   min-height: 100vh;
   margin: 0 auto;
-  padding-bottom: 72px;
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
   background: #f6f4ef;
   color: #1f2933;
   font-family: system-ui, sans-serif;
