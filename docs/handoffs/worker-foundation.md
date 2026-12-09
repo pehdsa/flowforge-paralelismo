@@ -14,7 +14,7 @@ Para quem vai construir uma tela e nunca viu o ticket #18. Dois workers constroe
 - Só front-end React + TypeScript; sem backend, API, auth, estado global ou servidor.
 - `Pet` existe em um único lugar: `src/models/Pet.ts`. Importe de lá.
 - Dados fictícios ficam em `Pet.ts` (`SAMPLE_PETS`, `SAMPLE_MATCHES`). Precisa de um dado novo? Adicione ao final de `Pet.ts` sem alterar o que já existe.
-- Toda tela trata `loading`, `error`, `empty` e `ready` como em CONVENTIONS §4; vazio usa o `EmptyState` existente.
+- Toda tela trata carregando, erro e vazio como em CONVENTIONS §4 (`ViewState` = `loading | error | ready`; vazio = `ready` com lista de tamanho 0, mostrado com o `EmptyState` existente, sempre com `title`, `message`, `ctaLabel` e `onCta` próprios da tela).
 - CSS: um arquivo por tela em `src/styles`, classes BEM com bloco próprio da tela, tokens literais da tabela de CONVENTIONS §5.
 - Textos de interface em português do Brasil; código em inglês.
 

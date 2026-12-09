@@ -43,7 +43,7 @@ Regra única: `ViewState` tem só `"loading" | "error" | "ready"`. **Vazio não 
 |---|---|---|
 | Carregando | `<div className="<bloco>__state" role="status" aria-live="polite">` | "Carregando…" |
 | Erro | `<div className="<bloco>__state <bloco>__state--error" role="alert">` com `<button type="button" className="<bloco>__retry">` | "Algo deu errado. Tente novamente." e botão "Tentar de novo" |
-| Vazio | componente `EmptyState` existente, nunca um novo | título/mensagem do próprio `EmptyState` |
+| Vazio | componente `EmptyState` existente, nunca um novo; passar sempre `title`, `message`, `ctaLabel` e `onCta` da tela (sem `onCta` o botão some; os padrões falam de "cadastrar pet") | texto próprio da tela |
 
 Trecho canônico (copie esta estrutura):
 
@@ -64,7 +64,9 @@ if (state === "error") {
 if (state === "loading") {
   return <div className="pet-detail-screen__state" role="status" aria-live="polite">Carregando…</div>;
 }
-if (pets.length === 0) return <EmptyState />;
+if (pets.length === 0) {
+  return <EmptyState title="Nenhum interessado ainda" message="Volte mais tarde." ctaLabel="Voltar" onCta={onBack} />;
+}
 ```
 
 ## 5. Tokens visuais
@@ -86,7 +88,7 @@ Valores literais, sempre estes (não inventar variações). Quando houver `:root
 | Fonte | `system-ui, sans-serif` | tudo |
 | Tipografia | título de tela `22px`, título de cartão `1.125rem`, corpo `14px`, meta `13px` | |
 
-Exceções conhecidas no código existente (não copiar): `pet-card.css` usa raio de cartão `16px`; `mobile-pets-screen.css` usa `#c2410c`, `#1f2933`, `#5f6b76`, `#ffe8c7`, `#e3e0d8`, botões com raio `999px` e padding `20px`; `site-header.css` usa a fonte Inter. Telas novas seguem a tabela, não esses valores.
+Exceções conhecidas no código existente (não copiar): `pet-card.css` usa raio de cartão `16px` e espaçamentos fora da escala (`2px 10px`, `10px`); `mobile-pets-screen.css` usa `#c2410c`, `#1f2933`, `#5f6b76`, `#ffe8c7`, `#e3e0d8`, botões com raio `999px` e padding `20px`; `site-header.css` usa a fonte Inter. Telas novas seguem a tabela, não esses valores.
 
 Foco visível obrigatório: `:focus-visible { outline: 3px solid #4338ca; outline-offset: 2px; }`.
 
