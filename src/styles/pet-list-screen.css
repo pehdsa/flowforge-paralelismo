@@ -1,0 +1,124 @@
+.pet-list-screen,
+.pet-list-screen * {
+  box-sizing: border-box;
+}
+
+.pet-list-screen {
+  min-height: 100vh;
+  padding: 24px;
+  background: #0b0e14;
+  color: #f2f4f8;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.pet-list-screen__header {
+  margin-bottom: 24px;
+}
+
+.pet-list-screen__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #f2f4f8;
+}
+
+.pet-list-screen__subtitle {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #a9b0be;
+}
+
+.pet-list-screen__panel {
+  padding: 16px;
+  background: #161b24;
+  border: 1px solid #2a3342;
+  border-radius: 12px;
+}
+
+.pet-list-screen__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pet-list-screen__card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 16px;
+  background: #0b0e14;
+  border: 1px solid #2a3342;
+  border-radius: 12px;
+  color: #f2f4f8;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pet-list-screen__thumbnail {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  background: #161b24;
+  border: 1px solid #2a3342;
+  border-radius: 12px;
+  font-size: 40px;
+}
+
+.pet-list-screen__info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pet-list-screen__name {
+  font-size: 16px;
+  font-weight: 400;
+  color: #f2f4f8;
+}
+
+.pet-list-screen__meta {
+  font-size: 14px;
+  font-weight: 400;
+  color: #a9b0be;
+}
+
+.pet-list-screen__status {
+  font-size: 14px;
+  font-weight: 400;
+  color: #7c5cff;
+}
+
+.pet-list-screen__message-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.pet-list-screen__message {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: #a9b0be;
+}
+
+.pet-list-screen__button {
+  height: 44px;
+  padding: 0 24px;
+  background: #7c5cff;
+  border: 0;
+  border-radius: 12px;
+  color: #0b0e14;
+  font: inherit;
+  cursor: pointer;
+}
