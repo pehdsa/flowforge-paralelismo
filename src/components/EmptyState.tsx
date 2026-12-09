@@ -14,8 +14,9 @@ export function EmptyState({
   ctaLabel = "Cadastrar um pet",
   onCta,
 }: EmptyStateProps) {
+  const titleId = React.useId();
   return (
-    <section className="empty-state" aria-labelledby="empty-state-title">
+    <section className="empty-state" aria-labelledby={titleId}>
       <div className="empty-state__art" aria-hidden="true">
         <span className="empty-state__ear empty-state__ear--left" />
         <span className="empty-state__ear empty-state__ear--right" />
@@ -25,13 +26,15 @@ export function EmptyState({
           <span className="empty-state__nose" />
         </span>
       </div>
-      <h2 id="empty-state-title" className="empty-state__title">
+      <h2 id={titleId} className="empty-state__title">
         {title}
       </h2>
       <p className="empty-state__message">{message}</p>
-      <button type="button" className="empty-state__cta" onClick={onCta}>
-        {ctaLabel}
-      </button>
+      {onCta && (
+        <button type="button" className="empty-state__cta" onClick={onCta}>
+          {ctaLabel}
+        </button>
+      )}
     </section>
   );
 }
