@@ -13,7 +13,7 @@ export default function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a className="site-header__brand" href="#top" aria-label={`${BRAND} — início`}>
+        <a className="site-header__brand" href="#inicio" aria-label={`${BRAND} — início`}>
           <span className="site-header__logo" aria-hidden="true">
             L
           </span>
@@ -25,15 +25,15 @@ export default function SiteHeader() {
               key={link.href}
               className="site-header__link"
               href={link.href}
-              aria-current={link.current ? "page" : undefined}
+              aria-current={link.current ? "location" : undefined}
             >
               {link.label}
             </a>
           ))}
         </nav>
-        <button type="button" className="site-header__cta">
+        <a className="site-header__cta" href="#comecar">
           Começar agora
-        </button>
+        </a>
       </div>
     </header>
   );
