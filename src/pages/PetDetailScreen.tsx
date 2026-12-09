@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { EmptyState } from "../components/EmptyState";
 import { SAMPLE_MATCHES, SAMPLE_PETS, SPECIES_LABEL, STATUS_LABEL } from "../models/Pet";
 import "../styles/pet-detail-screen.css";
@@ -13,6 +13,7 @@ export interface PetDetailScreenProps {
 
 export function PetDetailScreen({ petId = SAMPLE_PETS[0].id, onBack }: PetDetailScreenProps) {
   const [state, setState] = useState<ViewState>("ready");
+  const matchesTitleId = useId();
 
   const pet = SAMPLE_PETS.find((item) => item.id === petId);
   const matches = SAMPLE_MATCHES.filter((match) => match.petId === petId);
@@ -70,7 +71,10 @@ export function PetDetailScreen({ petId = SAMPLE_PETS[0].id, onBack }: PetDetail
         </div>
       </article>
 
-      <section className="pet-detail-screen__matches" aria-labelledby="pet-detail-screen-matches-title">
+      <section className="pet-detail-screen__matches" aria-labelledby={matchesTitleId}>
+        <h2 id={matchesTitleId} className="pet-detail-screen__section-title">
+          Possíveis interessados
+        </h2>
         {matches.length === 0 ? (
           <EmptyState
             title="Nenhum interessado ainda"
@@ -79,28 +83,23 @@ export function PetDetailScreen({ petId = SAMPLE_PETS[0].id, onBack }: PetDetail
             onCta={onBack}
           />
         ) : (
-          <>
-            <h2 id="pet-detail-screen-matches-title" className="pet-detail-screen__section-title">
-              Possíveis interessados
-            </h2>
-            <ul className="pet-detail-screen__list">
-              {matches.map((match) => (
-                <li key={match.id} className="pet-detail-screen__match">
-                  <div className="pet-detail-screen__match-header">
-                    <h3 className="pet-detail-screen__match-name">{match.adopterName}</h3>
-                    <span className="pet-detail-screen__score">{match.score}% compatível</span>
-                  </div>
-                  <ul className="pet-detail-screen__reasons">
-                    {match.reasons.map((reason) => (
-                      <li key={reason} className="pet-detail-screen__reason">
-                        {reason}
-                      </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </>
+          <ul className="pet-detail-screen__list">
+            {matches.map((match) => (
+              <li key={match.id} className="pet-detail-screen__match">
+                <div className="pet-detail-screen__match-header">
+                  <h3 className="pet-detail-screen__match-name">{match.adopterName}</h3>
+                  <span className="pet-detail-screen__score">{match.score}% compatível</span>
+                </div>
+                <ul className="pet-detail-screen__reasons">
+                  {match.reasons.map((reason, index) => (
+                    <li key={`${match.id}-${index}`} className="pet-detail-screen__reason">
+                      {reason}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
     </main>
