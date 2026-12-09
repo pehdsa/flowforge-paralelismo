@@ -1,0 +1,32 @@
+# Handoff — base para os próximos workers
+
+Para quem vai construir uma tela e nunca viu o ticket #18. Dois workers constroem duas telas em paralelo e não conversam; este documento e os dois abaixo são a única fonte comum.
+
+## Leia primeiro, nesta ordem
+
+1. `docs/CONVENTIONS.md` — pastas, nomes, classes CSS, estados, tokens.
+2. `docs/ARCHITECTURE.md` — como páginas, componentes, modelos e estilos se ligam.
+3. `src/models/Pet.ts` — tipos `Pet`, `PetStatus`, `PetMatch` e dados fictícios.
+4. Referência de código existente: `src/components/PetCard.tsx`, `src/components/EmptyState.tsx`, `src/pages/MobilePetsScreen.tsx`.
+
+## O que foi decidido
+
+- Só front-end React + TypeScript; sem backend, API, auth, estado global ou servidor.
+- `Pet` existe em um único lugar: `src/models/Pet.ts`. Importe de lá.
+- Dados fictícios ficam em `Pet.ts` (`SAMPLE_PETS`, `SAMPLE_MATCHES`). Precisa de um dado novo? Adicione ao final de `Pet.ts` sem alterar o que já existe.
+- Toda tela trata `loading`, `error`, `empty` e `ready` como em CONVENTIONS §4; vazio usa o `EmptyState` existente.
+- CSS: um arquivo por tela em `src/styles`, classes BEM com bloco próprio da tela, tokens literais da tabela de CONVENTIONS §5.
+- Textos de interface em português do Brasil; código em inglês.
+
+## Regras que não podem ser quebradas
+
+1. Não redefinir `Pet`, `PetStatus` ou `PetMatch` em nenhuma tela ou componente.
+2. Não editar componentes existentes, `package.json` nem configuração compartilhada.
+3. Criar só os arquivos da sua tela: um `.tsx` em `src/pages`, um `.css` em `src/styles` e, se realmente necessário, um componente novo próprio. Não mexer nos arquivos do outro worker.
+4. Não usar cores, espaçamentos ou raios fora da tabela de tokens.
+5. Não adicionar dependências, roteador, `fetch` ou estado global.
+6. Componentes recebem dados por props; não importam páginas nem `SAMPLE_*`.
+
+## Observação
+
+`PetCard.tsx` ainda declara o seu próprio `PetStatus`. É o mesmo conjunto de valores de `Pet.ts`; não altere o componente (fora do escopo desta fase). Nas telas, importe `PetStatus` de `src/models/Pet.ts`.
