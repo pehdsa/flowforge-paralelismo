@@ -107,6 +107,11 @@ export function PetListScreen({
 ### `src/styles/pet-list-screen.css`
 
 ```css
+.pet-list-screen,
+.pet-list-screen * {
+  box-sizing: border-box;
+}
+
 .pet-list-screen {
   min-height: 100vh;
   padding: 24px;
@@ -222,7 +227,7 @@ export function PetListScreen({
   background: #7c5cff;
   border: 0;
   border-radius: 12px;
-  color: #f2f4f8;
+  color: #0b0e14;
   font: inherit;
   cursor: pointer;
 }
@@ -292,7 +297,7 @@ export function PetDetailScreen({
             </div>
             <h2 className="pet-detail-screen__name">{pet.name}</h2>
             <p className="pet-detail-screen__meta">
-              {SPECIES_LABEL[pet.species]} · {pet.breed} · {pet.ageYears} anos · {pet.city}
+              {SPECIES_LABEL[pet.species]} · {pet.breed} · {pet.ageYears} {pet.ageYears === 1 ? "ano" : "anos"} · {pet.city}
             </p>
             <p className="pet-detail-screen__status">{STATUS_LABEL[pet.status]}</p>
             <p className="pet-detail-screen__description">{pet.description}</p>
@@ -321,6 +326,11 @@ export function PetDetailScreen({
 ### `src/styles/pet-detail-screen.css`
 
 ```css
+.pet-detail-screen,
+.pet-detail-screen * {
+  box-sizing: border-box;
+}
+
 .pet-detail-screen {
   min-height: 100vh;
   padding: 24px;
@@ -366,6 +376,7 @@ export function PetDetailScreen({
   align-items: center;
   justify-content: center;
   width: 240px;
+  max-width: 100%;
   height: 180px;
   background: #161b24;
   border: 1px solid #2a3342;
@@ -443,7 +454,7 @@ export function PetDetailScreen({
   background: #7c5cff;
   border: 0;
   border-radius: 12px;
-  color: #f2f4f8;
+  color: #0b0e14;
   font: inherit;
   cursor: pointer;
 }
