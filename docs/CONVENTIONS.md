@@ -87,8 +87,11 @@ Valores literais, sempre estes (não inventar variações). Quando houver `:root
 | Raio | `10px` botões · `14px` cartões · `999px` selos | `border-radius` |
 | Fonte | `system-ui, sans-serif` | tudo |
 | Tipografia | título de tela `22px`, título de cartão `1.125rem`, corpo `14px`, meta `13px` | |
+| Selo de status | texto `13px`, peso `600`, padding `4px 12px`, raio `999px`, cores da linha do status | `PetStatus` |
+| Botão | texto `14px`, peso `600`, padding `12px`, raio `10px` | ações |
+| Sombra de cartão | `0 2px 8px rgba(0, 0, 0, 0.08)` (única; sem sombra em outros elementos) | cartões |
 
-Exceções conhecidas no código existente (não copiar): `empty-state.css` desenha o botão do `EmptyState` como pílula (raio `999px`, padding `28px`): é do componente, não copie para botões de tela; `pet-card.css` usa raio de cartão `16px` e espaçamentos fora da escala (`2px 10px`, `10px`); `mobile-pets-screen.css` usa `#c2410c`, `#1f2933`, `#5f6b76`, `#ffe8c7`, `#e3e0d8`, botões com raio `999px` e padding `20px`; `site-header.css` usa a fonte Inter. Telas novas seguem a tabela, não esses valores.
+Exceções conhecidas no código existente (não copiar): `empty-state.css` desenha o botão do `EmptyState` como pílula (raio `999px`, padding `28px`): é do componente, não copie para botões de tela; `pet-card.css` usa raio de cartão `16px` e espaçamentos fora da escala (`2px 10px`, `10px`); `mobile-pets-screen.css` usa `#c2410c`, `#1f2933`, `#5f6b76`, `#ffe8c7`, `#e3e0d8`, botões com raio `999px` e cabeçalho com padding `20px`; `site-header.css` usa a fonte Inter. Telas novas seguem a tabela, não esses valores.
 
 Foco visível obrigatório: `:focus-visible { outline: 3px solid #4338ca; outline-offset: 2px; }`.
 

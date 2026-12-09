@@ -30,8 +30,10 @@ Para quem vai construir uma tela e nunca viu o ticket #18. Dois workers constroe
 
 ## Exceções conhecidas — não copiar
 
-- `MobilePetsScreen.tsx` define o seu próprio `Pet` (`id: number`) e a lista `PETS`, usa cores fora da tabela (`#c2410c`, `#1f2933`, `#5f6b76`, `#ffe8c7`, `#e3e0d8`), botões com raio `999px`, padding `20px` e o bloco `mps`. Tudo isso viola estas regras; a tela não foi migrada nesta fase.
-- `pet-card.css` usa raio de cartão `16px` (a tabela manda `14px`).
+- `MobilePetsScreen.tsx` define o seu próprio `Pet` (`id: number`) e a lista `PETS`, usa cores fora da tabela (`#c2410c`, `#1f2933`, `#5f6b76`, `#ffe8c7`, `#e3e0d8`), botões com raio `999px`, cabeçalho com padding `20px` e o bloco `mps`. Tudo isso viola estas regras; a tela não foi migrada nesta fase.
+- `pet-card.css` usa raio de cartão `16px` (a tabela manda `14px`) e espaçamentos fora da escala (`2px 10px`, `10px`); o seu selo de status (`0.75rem`, `2px 10px`) também não vale, use o selo da tabela.
+- `empty-state.css` desenha o botão do `EmptyState` como pílula (`999px`, padding `28px`); é do componente, não copie para botões de tela.
+- Lista completa e atual: CONVENTIONS §5.
 - `site-header.css` usa a fonte Inter (a tabela manda `system-ui`).
 - Em caso de conflito entre código existente e `docs/CONVENTIONS.md`, vale o documento.
 
