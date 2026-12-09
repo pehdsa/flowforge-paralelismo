@@ -7,7 +7,7 @@ Para quem vai construir uma tela e nunca viu o ticket #18. Dois workers constroe
 1. `docs/CONVENTIONS.md` — pastas, nomes, classes CSS, estados, tokens.
 2. `docs/ARCHITECTURE.md` — como páginas, componentes, modelos e estilos se ligam.
 3. `src/models/Pet.ts` — tipos `Pet`, `PetStatus`, `PetMatch` e dados fictícios.
-4. Referência de código existente: `src/components/PetCard.tsx`, `src/components/EmptyState.tsx`, `src/pages/MobilePetsScreen.tsx`.
+4. Código existente, **só para estrutura** (JSX, props, acessibilidade), nunca para valores ou dados: `src/components/PetCard.tsx`, `src/components/EmptyState.tsx`, `src/pages/MobilePetsScreen.tsx`.
 
 ## O que foi decidido
 
@@ -26,6 +26,13 @@ Para quem vai construir uma tela e nunca viu o ticket #18. Dois workers constroe
 4. Não usar cores, espaçamentos ou raios fora da tabela de tokens.
 5. Não adicionar dependências, roteador, `fetch` ou estado global.
 6. Componentes recebem dados por props; não importam páginas nem `SAMPLE_*`.
+
+## Exceções conhecidas — não copiar
+
+- `MobilePetsScreen.tsx` define o seu próprio `Pet` (`id: number`) e a lista `PETS`, usa cores fora da tabela (`#c2410c`, `#1f2933`, `#5f6b76`, `#ffe8c7`, `#e3e0d8`), botões com raio `999px`, padding `20px` e o bloco `mps`. Tudo isso viola estas regras; a tela não foi migrada nesta fase.
+- `pet-card.css` usa raio de cartão `16px` (a tabela manda `14px`).
+- `site-header.css` usa a fonte Inter (a tabela manda `system-ui`).
+- Em caso de conflito entre código existente e `docs/CONVENTIONS.md`, vale o documento.
 
 ## Observação
 

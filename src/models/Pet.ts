@@ -34,6 +34,12 @@ export interface PetMatch {
   reasons: string[];
 }
 
+/** Foto fictícia local (SVG embutido): funciona sem rede. */
+function placeholderPhoto(label: string): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="400"><rect width="560" height="400" fill="#fde68a"/><text x="280" y="215" font-family="sans-serif" font-size="48" text-anchor="middle" fill="#1f2937">${label}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
 export const SAMPLE_PETS: Pet[] = [
   {
     id: "pet-1",
@@ -44,7 +50,7 @@ export const SAMPLE_PETS: Pet[] = [
     status: "available",
     location: "Centro, Campo Grande",
     distance: "1,2 km",
-    photoUrl: "https://placehold.co/560x400?text=Mel",
+    photoUrl: placeholderPhoto("Mel"),
     emoji: "🐕",
     description: "Dócil, brincalhona e ótima com crianças.",
   },
@@ -57,7 +63,7 @@ export const SAMPLE_PETS: Pet[] = [
     status: "available",
     location: "Jardim dos Estados, Campo Grande",
     distance: "2,5 km",
-    photoUrl: "https://placehold.co/560x400?text=Luna",
+    photoUrl: placeholderPhoto("Luna"),
     emoji: "🐈",
     description: "Curiosa e carinhosa, já castrada e vacinada.",
   },
@@ -70,7 +76,7 @@ export const SAMPLE_PETS: Pet[] = [
     status: "lost",
     location: "Vila Carvalho, Campo Grande",
     distance: "3,1 km",
-    photoUrl: "https://placehold.co/560x400?text=Thor",
+    photoUrl: placeholderPhoto("Thor"),
     emoji: "🦮",
     description: "Visto pela última vez perto da praça, usa coleira azul.",
   },
@@ -83,7 +89,7 @@ export const SAMPLE_PETS: Pet[] = [
     status: "adopted",
     location: "Tiradentes, Campo Grande",
     distance: "4,0 km",
-    photoUrl: "https://placehold.co/560x400?text=Nina",
+    photoUrl: placeholderPhoto("Nina"),
     emoji: "🐇",
     description: "Tranquila, adotada por uma família da vizinhança.",
   },

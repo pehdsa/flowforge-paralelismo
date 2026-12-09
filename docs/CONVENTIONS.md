@@ -26,30 +26,44 @@ Nada de código fora dessas pastas. Não criar `utils`, `hooks`, `store` etc. se
 `bloco`, `bloco__elemento`, `bloco--modificador`. O bloco é o nome do componente em kebab-case. Nunca estilizar por tag solta nem por classe de outro bloco.
 
 ```css
-.pet-detail { }
-.pet-detail__title { }
-.pet-detail__badge--lost { }
+.pet-detail-screen { }
+.pet-detail-screen__title { }
+.pet-detail-screen__badge--lost { }
 ```
 
-Telas usam o nome da tela como bloco (`pet-detail-screen`) ou uma sigla curta e única (como `mps` em `MobilePetsScreen`).
+Regra única: o bloco é o nome completo do componente ou da tela em kebab-case, e o arquivo CSS tem o mesmo nome. `PetDetailScreen` → bloco `.pet-detail-screen` em `pet-detail-screen.css`. Siglas (como `mps` em `MobilePetsScreen`) são exceção antiga; não usar em telas novas.
 
 ## 4. Estados de tela: carregando, erro e vazio
 
-Toda tela que mostra dados trata os três estados, nesta ordem de decisão: erro, carregando, vazio, conteúdo. Como não há API, o estado é um `useState` local com valor inicial `"ready"`; o objetivo é a tela ter o desenho pronto para os quatro.
+Toda tela que mostra dados trata os três estados. Como não há API, o estado é um `useState` local com valor inicial `"ready"`; o objetivo é a tela ter o desenho pronto para todos.
 
-```tsx
-type ViewState = "loading" | "error" | "empty" | "ready";
-```
+Regra única: `ViewState` tem só `"loading" | "error" | "ready"`. **Vazio não é um valor de `ViewState`**: a tela está vazia quando `state === "ready"` e a lista de itens tem tamanho 0. Ordem de decisão: erro, carregando, vazio, conteúdo.
 
 | Estado | Marcação | Texto padrão |
 |---|---|---|
 | Carregando | `<div className="<bloco>__state" role="status" aria-live="polite">` | "Carregando…" |
-| Erro | `<div className="<bloco>__state <bloco>__state--error" role="alert">` com botão "Tentar de novo" | "Algo deu errado. Tente novamente." |
+| Erro | `<div className="<bloco>__state <bloco>__state--error" role="alert">` com `<button type="button" className="<bloco>__retry">` | "Algo deu errado. Tente novamente." e botão "Tentar de novo" |
 | Vazio | componente `EmptyState` existente, nunca um novo | título/mensagem do próprio `EmptyState` |
 
+Trecho canônico (copie esta estrutura):
+
 ```tsx
-if (state === "error") return <div className="pet-detail__state pet-detail__state--error" role="alert">Algo deu errado. Tente novamente.</div>;
-if (state === "loading") return <div className="pet-detail__state" role="status" aria-live="polite">Carregando…</div>;
+type ViewState = "loading" | "error" | "ready";
+const [state, setState] = useState<ViewState>("ready");
+
+if (state === "error") {
+  return (
+    <div className="pet-detail-screen__state pet-detail-screen__state--error" role="alert">
+      <p>Algo deu errado. Tente novamente.</p>
+      <button type="button" className="pet-detail-screen__retry" onClick={() => setState("ready")}>
+        Tentar de novo
+      </button>
+    </div>
+  );
+}
+if (state === "loading") {
+  return <div className="pet-detail-screen__state" role="status" aria-live="polite">Carregando…</div>;
+}
 if (pets.length === 0) return <EmptyState />;
 ```
 
@@ -72,10 +86,12 @@ Valores literais, sempre estes (não inventar variações). Quando houver `:root
 | Fonte | `system-ui, sans-serif` | tudo |
 | Tipografia | título de tela `22px`, título de cartão `1.125rem`, corpo `14px`, meta `13px` | |
 
+Exceções conhecidas no código existente (não copiar): `pet-card.css` usa raio de cartão `16px`; `mobile-pets-screen.css` usa `#c2410c`, `#1f2933`, `#5f6b76`, `#ffe8c7`, `#e3e0d8`, botões com raio `999px` e padding `20px`; `site-header.css` usa a fonte Inter. Telas novas seguem a tabela, não esses valores.
+
 Foco visível obrigatório: `:focus-visible { outline: 3px solid #4338ca; outline-offset: 2px; }`.
 
 ```css
-.pet-detail__cta { padding: 12px; border-radius: 10px; background: #4f46e5; color: #fff; }
+.pet-detail-screen__cta { padding: 12px; border-radius: 10px; background: #4f46e5; color: #fff; }
 ```
 
 ## 6. Responsivo e acessibilidade
