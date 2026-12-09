@@ -28,7 +28,7 @@ export function PetCard({
 }: PetCardProps) {
   return (
     <article className="pet-card">
-      <img className="pet-card__photo" src={photoUrl} alt={`Foto de ${name}`} />
+      <img className="pet-card__photo" loading="lazy" src={photoUrl} alt={`Foto de ${name}`} />
       <div className="pet-card__body">
         <div className="pet-card__header">
           <h3 className="pet-card__name">{name}</h3>
@@ -36,10 +36,14 @@ export function PetCard({
             {STATUS_LABEL[status]}
           </span>
         </div>
-        <p className="pet-card__location">📍 {location}</p>
-        <button type="button" className="pet-card__action" onClick={onAction}>
-          {actionLabel}
-        </button>
+        <p className="pet-card__location">
+          <span aria-hidden="true">📍</span> {location}
+        </p>
+        {onAction && (
+          <button type="button" className="pet-card__action" onClick={onAction}>
+            {actionLabel}
+          </button>
+        )}
       </div>
     </article>
   );
