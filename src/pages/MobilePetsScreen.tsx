@@ -31,7 +31,7 @@ export default function MobilePetsScreen() {
     <div className="mps">
       <header className="mps__top">
         <h1 className="mps__title">Pets perto de você</h1>
-        <p className="mps__subtitle">4 amigos esperando um lar</p>
+        <p className="mps__subtitle">{PETS.length} amigos esperando um lar</p>
       </header>
 
       <main className="mps__list">
@@ -47,7 +47,7 @@ export default function MobilePetsScreen() {
               </p>
               <p className="mps__distance">{pet.distance} de distância</p>
             </div>
-            <button type="button" className="mps__cta">
+            <button type="button" className="mps__cta" aria-label={`Ver ${pet.name}`}>
               Ver
             </button>
           </article>
@@ -60,7 +60,7 @@ export default function MobilePetsScreen() {
             key={tab.id}
             type="button"
             className={`mps__tab${active === tab.id ? " mps__tab--active" : ""}`}
-            aria-current={active === tab.id ? "page" : undefined}
+            aria-pressed={active === tab.id}
             onClick={() => setActive(tab.id)}
           >
             <span className="mps__tab-icon" aria-hidden="true">

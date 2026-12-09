@@ -64,7 +64,7 @@
   padding: 0 16px;
   border: 0;
   border-radius: 999px;
-  background: #e8590c;
+  background: #c2410c;
   color: #fff;
   font-size: 14px;
   font-weight: 600;
@@ -74,6 +74,7 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
+  padding-bottom: env(safe-area-inset-bottom);
   display: flex;
   width: 100%;
   max-width: 420px;
@@ -97,6 +98,6 @@
   font-size: 18px;
 }
 .mps__tab--active {
-  color: #e8590c;
+  color: #c2410c;
   font-weight: 600;
 }
