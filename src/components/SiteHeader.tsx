@@ -3,10 +3,10 @@ import "../styles/site-header.css";
 const BRAND = "Lumora";
 
 const LINKS = [
-  { label: "Produtos", href: "#produtos", current: false },
-  { label: "Soluções", href: "#solucoes", current: false },
-  { label: "Preços", href: "#precos", current: false },
-  { label: "Sobre", href: "#sobre", current: false },
+  { label: "Catálogo de luminárias", href: "#produtos", current: false },
+  { label: "Ideias para ambientes", href: "#solucoes", current: false },
+  { label: "Planos e valores", href: "#precos", current: false },
+  { label: "Nossa história", href: "#sobre", current: false },
 ];
 
 export default function SiteHeader() {
@@ -32,7 +32,7 @@ export default function SiteHeader() {
           ))}
         </nav>
         <a className="site-header__cta" href="#comecar">
-          Começar agora
+          Pedir orçamento grátis
         </a>
       </div>
     </header>
