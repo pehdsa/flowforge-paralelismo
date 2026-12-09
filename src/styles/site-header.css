@@ -3,6 +3,7 @@
   top: 0;
   z-index: 50;
   background: rgba(15, 17, 26, 0.72);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: "Inter", system-ui, -apple-system, sans-serif;
@@ -67,7 +68,7 @@
   padding: 10px 20px;
   border-radius: 999px;
   border: 0;
-  background: linear-gradient(135deg, #7c5cff, #22d3ee);
+  background: linear-gradient(135deg, #6d28d9, #0e7490);
   color: #fff;
   font-weight: 600;
   font-size: 0.95rem;
@@ -92,5 +93,6 @@
     order: 3;
     width: 100%;
     overflow-x: auto;
+    padding: 4px;
   }
 }

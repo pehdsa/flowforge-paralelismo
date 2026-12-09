@@ -3,7 +3,7 @@ import "../styles/site-header.css";
 const BRAND = "Lumora";
 
 const LINKS = [
-  { label: "Produtos", href: "#produtos", current: true },
+  { label: "Produtos", href: "#produtos", current: false },
   { label: "Soluções", href: "#solucoes", current: false },
   { label: "Preços", href: "#precos", current: false },
   { label: "Sobre", href: "#sobre", current: false },
