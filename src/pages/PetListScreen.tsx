@@ -12,7 +12,7 @@ export interface PetListScreenProps {
 
 /** Lowercase and strip accents so "gato" matches "Gato" and "jardim" matches "Jardim". */
 function normalize(text: string): string {
-  return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
 /** Filters by the displayed labels (name, species, location), never by the English codes. */
@@ -32,7 +32,7 @@ export function PetListScreen({ onSelectPet }: PetListScreenProps) {
   if (state === "error") {
     return (
       <div className="pet-list-screen__state pet-list-screen__state--error" role="alert">
-        <p>Algo deu errado. Tente novamente.</p>
+        <p className="pet-list-screen__message">Algo deu errado. Tente novamente.</p>
         <button type="button" className="pet-list-screen__retry" onClick={() => setState("ready")}>
           Tentar de novo
         </button>

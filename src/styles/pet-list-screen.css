@@ -151,7 +151,7 @@
   text-align: center;
 }
 
-.pet-list-screen__state--error p {
+.pet-list-screen__message {
   margin: 0 0 16px;
 }
 
