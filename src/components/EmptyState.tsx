@@ -10,7 +10,7 @@ export interface EmptyStateProps {
 
 export function EmptyState({
   title = "Nenhum pet por aqui ainda",
-  message = "Sua lista ainda está vazia. Toque em “Cadastrar um pet” para adicionar o primeiro amiguinho e ajudá-lo a ser encontrado.",
+  message = "Sua lista ainda está vazia. Cadastre o primeiro amiguinho e ajude-o a ser encontrado.",
   ctaLabel = "Cadastrar um pet",
   onCta,
 }: EmptyStateProps) {
